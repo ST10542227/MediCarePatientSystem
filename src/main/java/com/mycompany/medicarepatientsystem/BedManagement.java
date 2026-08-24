@@ -10,7 +10,8 @@ import java.util.ArrayList;
  * @author ST10542227
  */
 public class BedManagement {
-    private String [][] wardbedLayout = new String [4][5];
+    //managing beds in the ward
+    private WardBeds [][] wardbedLayout;
    // array list to store patient details
     ArrayList <Patient> patients ;
    
@@ -18,7 +19,7 @@ public class BedManagement {
     public BedManagement(){
         patients = new ArrayList <Patient> ();
         //bedPatientId = new String [20];//total beds
-        wardbedLayout = new String [4][5];
+        wardbedLayout = new WardBeds [4][5];
         
         //create 20 beds
         createBeds();
@@ -30,54 +31,301 @@ public class BedManagement {
     int bedNumber = 1;
     
     //outer loop to move through the rows and inner loop to move through the columns
-    for(int row =0; row < bed)
-}
-     //method to initialised the bed codes
-   /* public void initializeBeds(){//start of initialising method
-        int bedNumber = 1;
-        for (int row =0; row< 10; row++) {//start outer for loop
-            for(int col = 0; col < 5; col++){//start inner for loop
+    for(int row =0; row < wardbedLayout.length; row++){//start of outer loop
+         for(int col = 0; col < wardbedLayout[row].length; col++){//start inner for loop
+             //variable to store bed name
+             String bedName;
                 if (bedNumber < 10){//start if
-                    beds[row][col] = "BO" + bedNumber;
+                    bedName = "BO" + bedNumber;
                 }//end if 
                 else{//start else
-                    beds [row][col] = "B" + bedNumber;
+                    bedName = "B" + bedNumber;
                 }//end Else
-                bedOccupied [4][5] = false;
-                bedNumber++;
+                
+                //creating a wardbed object plus adding to move to the next number
+                wardbedLayout [row][col] = new WardBeds (bedName);
+                bedNumber ++;
             }//end inner for loop
-        }//end outer for loop
-    }//end initialising method
+    }//end of outer loop
+}//end of method
+   
+    //Register Patient
+    public void registerPatient (Patient patient){//start register method
+        //check if patient id is already there
+        Patient existing =searchPatient (patient.getPatientID());
+        if(existing != null){
+            System.out.println("Patient ID already exists!");
+            return;
+        }
+        
+        //add to the Arraylist
+        patients.add(patient);
+        System.out.println("Patient registered successfully."); //success output
+    }//end register method
     
-   //creating room index method
-    public int getBedIndex(String bedcode){
-        for(int row = 0; row < 4; row++){//start outer for loop
-            for (int col = 0; col < 5; col++){//start inner for loop
-                if(beds [row][col].equalsIgnoreCase(bedcode)){
-                    return (row*5) + col;
+    //Search Patient
+    public Patient searchPatient (String patientId){
+        //loop thru the arraylist
+        for (int i = 0; i < patients.size(); i++){
+            Patient patient = patients.get(i);
+            if(patient.getPatientID().equals(patientId)) {
+                return patient; //if found
+            }
+        }
+        return null; //if not found
+    }//end of search method
+    
+    //update patient
+    public void updatePatient(String patientID, String firstName, String lastName, int age, String gender, 
+            String medicalCondition){//start of update method
+        //search for the patient
+        Patient patient = searchPatient(patientID);
+        if(patient != null){
+          //update patient info
+          patient.setFirstName(firstName);
+          patient.setLastName(lastName);
+          patient.setAge(age);
+          patient.setGender(gender);
+          patient.setMedicalCondition(medicalCondition);
+          System.out.println("Patient updated successfully."); //success output
+        }else {
+            System.out.println("Patient not found.");
+        }
+        
+    }//end of update method
+    
+    //DELETE PATIENT
+    public void deletePatient(String patientId){
+        Patient patient = searchPatient(patientId); //search forpatient
+        if (patient != null) {
+            //release any bed allocated to this patient
+            releaseBedByPatientId(patientId);
+            patients.remove(patient);//remove from arraylist
+            System.out.println("Patient Deleted successfully.");
+        } else {
+            System.out.println("Patient not found.");
+        }
+    }//end of delete method
+    
+    //Dsiplay all patients
+    public void displayAllPatients(){
+          // Check whether the ArrayList is empty
+        if (patients.size() == 0) {
+            System.out.println("No patients registered.");
+            return;
+        }
+        // Loop through all patients
+        for (int i = 0; i < patients.size(); i++) {
+            // Get the patient
+            Patient patient = patients.get(i);
+            // Display patient information
+            patient.displayDetails();
+        }
+    }//end display all method
+    
+   //SORT PATIENTS BY LAST NAME (Manual Bubble Sort)
+    public void sortPatientsByLastName() {
+        // Bubble sort using last name
+        for (int i = 0; i < patients.size() - 1; i++) {
+            for (int h = 0; h < patients.size() - 1 - i; h++) {
+                // Get two patients to compare
+                Patient p1 = patients.get(h);
+                Patient p2 = patients.get(h + 1);
+                // Compare last names
+                if (p1.getLastName().compareTo(p2.getLastName()) > 0) {
+                    // Swap the patients
+                    patients.set(h, p2);
+                    patients.set(h + 1, p1);
+                }
+            }
+        }
+    }//end of sort patient method
+    
+   // SORT PATIENTS BY ID (Manual Bubble Sort)
+    public void sortPatientsById() {
+        // Bubble sort using patient ID
+        for (int i = 0; i < patients.size() - 1; i++) {
+            for (int h = 0; h < patients.size() - 1 - i; h++) {
+                Patient p1 = patients.get(h);
+                Patient p2 = patients.get(h + 1);
+                // Compare patient IDs
+                if (p1.getPatientID().compareTo(p2.getPatientID()) > 0) {
+                    // Swap the patients
+                    patients.set(h, p2);
+                    patients.set(h + 1, p1);
+                }
+            }
+        }
+    }//end sort by ID method
+    
+   // DISPLAY SORTED PATIENTS BY LAST NAME
+     public void displaySortedPatients() {
+        // Sort patients first
+        sortPatientsByLastName();
+        System.out.println();
+        System.out.println("PATIENTS SORTED BY LAST NAME");
+        System.out.println("----------------------------");
+
+        // Display sorted patients
+        displayAllPatients();
+    }//end of display sorted method
+     
+  // DISPLAY SORTED PATIENTS BY ID
+      public void displayPatientsById() {
+        // Sort patients by ID
+        sortPatientsById();
+        System.out.println();
+        System.out.println("PATIENTS SORTED BY ID");
+        System.out.println("----------------------");
+        // Display sorted patients
+        displayAllPatients();
+    }//end of display patients
+      
+ // DISPLAY Ward LAYOUT
+       public void displayWardLayout() {
+        System.out.println();
+        System.out.println("WARD LAYOUT");
+        System.out.println("----------------------------");
+        // Outer loop goes through the rows
+        for (int row = 0; row < wardbedLayout.length; row++) {
+            // Inner loop goes through the columns
+            for (int column = 0;
+                 column < wardbedLayout[row].length;
+                 column++){
+                // Get the current room
+                WardBeds bed =
+                        wardbedLayout[row][column];
+                // Check room status
+                if (bed.isOccupied()) {
+                    System.out.print( "["+ bed.getBedNumber() + " OCCUPIED] ");
+                } else {
+                 System.out.print("["+ bed.getBedNumber()+ " AVAILABLE] ");
+                }
+            }
+            // Move to the next line after each row
+            System.out.println();
+        }
+    }//end of display bed
+    
+   // DISPLAY AVAILABLE BEDS 
+       public void displayAvailableBeds(){
+        System.out.println();
+        System.out.println("AVAILABLE BEDS");
+        System.out.println("----------------");
+        boolean found = false;
+        // Loop through the rows
+        for (int row = 0; row < wardbedLayout.length; row++) {
+            // Loop through the columns
+            for (int column = 0;
+                 column < wardbedLayout[row].length;
+                 column++) {
+                // Get the current room
+                 WardBeds bed =
+                        wardbedLayout[row][column];
+                // Check if room is available
+                if (!bed.isOccupied()) {
+
+                    System.out.println(
+                            bed.getBedNumber());
+                    found = true;
+                   }
+            }
+        }
+
+        if (!found) {
+            System.out.println("No available beds.");
+        }
+    }//End of display method
+ 
+  // DISPLAY OCCUPIED BEDS
+     public void displayOccupiedBeds() {
+        System.out.println();
+        System.out.println("OCCUPIED BEDS");
+        System.out.println("----------------");
+        boolean found = false;
+        // Loop through the rows
+        for (int row = 0; row < wardbedLayout.length; row++) {
+            // Loop through the columns
+            for (int column = 0;
+                 column < wardbedLayout[row].length;
+                 column++) {
+                // Get the current room
+                WardBeds beds =
+                        wardbedLayout[row][column];
+                // Check if room is occupied
+                if (beds.isOccupied()) {
+                    // Display room information
+                    beds.displayBed();
+                    found = true;
                 }
             }//end of inner for loop
-        }//end of outer for loop
-        return -1; //room not found
-    }//end of get method 
-   
-    //creating method FOR REGISTERED patients
-    public void registeredPatient(Patient patient){//start of registered method
-        Patient existing = findPatientById(patient.getPatientID());
-        if(existing != null){
-        System.out.println("Patient ID alreday exists");
-        return;
+        }//end outer for loop
+        if (!found) {
+            System.out.println("No occupied beds.");
         }
-        patients.add(patient);
-        System.out.println("Patient is registered or added successfully ");
-        
-    }//end of method
-    public Patient findPatientById (String patiendId){
-        for (int i = 0; i < 10; i++){//start for loop
-            Patient found_patient = patients.get(i);
-            return found_patient; //patient is found
-        }//end for loop
-        return null;
-    }//end of registered method  
-    */
+    }//end of occupied method
+     
+ // ALLOCATE BED
+     public void allocateBed(String patientId) {
+        // Search for the patient
+        Patient patient = searchPatient(patientId);
+        // Check if patient exists
+        if (patient == null) {
+            System.out.println("Patient not found.");
+            return;
+        }
+        // Only inpatients patients may get rooms
+        if (patient.getCategory()!= PatientCategory.INPATIENT) {
+            System.out.println("Only inpatient patients " + "can be allocated a bed.");
+            return;
+        }
+        // Check if patient already has a room
+        if (getPatientBed(patientId) != null) {
+            System.out.println(
+                    "Patient already has a room allocated.");
+            return;
+        }
+        // Loop through all rows
+        for (int row = 0;
+             row < wardbedLayout.length;
+             row++) {
+
+            // Loop through all columns
+            for (int column = 0;
+                 column < wardbedLayout[row].length;
+                 column++) {
+
+                // Get the current bed
+                WardBeds bed =
+                        wardbedLayout[row][column];
+                // Check if bed is available
+                if (!room.isOccupied()) {
+
+                    // Allocate room
+                    room.allocateRoom(patientId);
+
+                    System.out.println(
+                            "Room "
+                            + room.getRoomNumber()
+                            + " allocated to patient "
+                            + patientId);
+
+                    // Stop the method
+                    return;
+                }
+            }
+        }
+
+                
+
+     
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }//end of class
