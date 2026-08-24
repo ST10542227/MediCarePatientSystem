@@ -6,7 +6,7 @@ package com.mycompany.medicarepatientsystem;
 
 /**
  *
- * @author Student
+ * @author ST10542227
  */
 public enum PatientCategory {
     INPATIENT,

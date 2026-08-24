@@ -35,8 +35,20 @@ public class Inpatient extends Patient{//start of class
     //display
     @Override
     public void displayDetails(){
-        super.displayDetails(); // calling a method
+        System.out.println("---------------------------------------");
+        System.out.println("INPATIENT DETAILS");
+        System.out.println("---------------------------------------");
+        //Get info from the patient class
+        System.out.println("Patient ID: " + getPatientID());
+        System.out.println("First Name: " + this.getFirstName());
+        System.out.println("Last Name: " + this.getLastName());
+        System.out.println("Gender: " + this.getGender());
+        System.out.println("Age: " + this.getAge());
+        System.out.println("Medical Condition: " + this.getMedicalCondition());
+        System.out.println("Patient Category: " + this.getCategory());
+        //display inpatient details
         System.out.println("Ward Number: " + this.wardNumber);
         System.out.println("Bed Number: " + this.bedNumber);
+        System.out.println("---------------------------------------");
     }
 }//end of class

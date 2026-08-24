@@ -72,6 +72,7 @@ public class Patient {
     }
 //display
 public void displayDetails() {
+     System.out.println("********************************************************");
      System.out.println("=====PATIENT DETAILS=====");
      System.out.println("********************************************************");
      System.out.println("Patient ID: " + this.patientID);
@@ -81,6 +82,7 @@ public void displayDetails() {
      System.out.println("Age: " + this.age);
      System.out.println("Medical Condition: " + this.medicalCondition);
      System.out.println("Patient Category: " + this.category);
+     System.out.println("********************************************************");
 }    
     
 }

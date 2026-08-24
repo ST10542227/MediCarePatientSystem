@@ -11,28 +11,20 @@ public class MediCarePatientSystem {
   private static final Scanner input = new Scanner(System.in); 
   private static final ArrayList <Patient> patients = new ArrayList <Patient> ();
   
-    public static void main(String[] args) {
+    public static void main(String[] args) {//start of main method
+        
         BedManagement manage = new BedManagement();
         
-        // user registration input
-        System.out.println("Enter Patient ID: ");
-        String patientID = input.nextLine();
-        System.out.println("Enter first name: ");
-        String firstname = input.nextLine();
-        System.out.println("Enter Last name: ");
-        String lastname = input.nextLine();
-        System.out.println("Enter gender: ");
-        String gender = input.nextLine();
-        System.out.println("Enter Age: ");
-        int age = Integer.parseInt(input.nextLine());
-        System.out.println("Enter Medical Condition: ");
-        String medicalCondition = input.nextLine();
-        System.out.println("Enter Categort (INPATIENT, OUTPATIENT, OR EMEGERNCY): ");
-        PatientCategory category = PatientCategory.valueOf(input.nextLine().trim().toUpperCase());
-        Patient patient = new Patient (patientID, firstname, lastname, gender, age, medicalCondition, category);
-        patients.add(patient);
-        System.out.println("Patient Registered Successfully.");
-        patient.displayDetails();
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         //
         int option;
@@ -56,8 +48,32 @@ public class MediCarePatientSystem {
                 case 3 -> deletePatient();
                 case 4 -> printPatientReport();
                 case 5 -> DisplayAllRegisteredPatient();
+                default -> {
+                    System.out.println("System Exit.");
+          }
            }
        }
+    public static void registerPatient() {
+    // user registration input
+        System.out.println("Enter Patient ID: ");
+        String patientID = input.nextLine();
+        System.out.println("Enter first name: ");
+        String firstname = input.nextLine();
+        System.out.println("Enter Last name: ");
+        String lastname = input.nextLine();
+        System.out.println("Enter gender: ");
+        String gender = input.nextLine();
+        System.out.println("Enter Age: ");
+        int age = Integer.parseInt(input.nextLine());
+        System.out.println("Enter Medical Condition: ");
+        String medicalCondition = input.nextLine();
+        System.out.println("Enter Categort (INPATIENT, OUTPATIENT, OR EMEGERNCY): ");
+        PatientCategory category = PatientCategory.valueOf(input.nextLine().trim().toUpperCase());
+        Patient patient = new Patient (patientID, firstname, lastname, gender, age, medicalCondition, category);
+        patients.add(patient);
+        System.out.println("Patient Registered Successfully.");
+        patient.displayDetails();
+}
 
  public static void searchForPatient(){
          //User Prompt for sear main id
@@ -90,9 +106,9 @@ public class MediCarePatientSystem {
         return null;
     }//end of static patient method
     
-    //
+    //method to update patient 
     public static void updatePatient(){
-        
+        System.out.print("Enter Patient ID");
     }
     
     public static void deletePatient(){

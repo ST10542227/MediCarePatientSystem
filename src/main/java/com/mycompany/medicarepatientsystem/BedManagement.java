@@ -5,25 +5,35 @@ import java.util.ArrayList;
 
 /**
  *
+    String [][] occupied = new String [4][5];
+    boolean [][] bedOccupied;
  * @author ST10542227
  */
 public class BedManagement {
-    String [][] beds = new String [4][5];
-    String [][] occupied = new String [4][5];
-    boolean [][] bedOccupied;
+    private String [][] wardbedLayout = new String [4][5];
    // array list to store patient details
     ArrayList <Patient> patients ;
-    private String [] bedPatientId;
+   
     
     public BedManagement(){
         patients = new ArrayList <Patient> ();
-        bedPatientId = new String [20];//total rooms
-        bedOccupied = new boolean [4][5];
+        //bedPatientId = new String [20];//total beds
+        wardbedLayout = new String [4][5];
         
+        //create 20 beds
+        createBeds();
     }
  
+    //create beds method
+    public void createBeds(){
+    //number from 1
+    int bedNumber = 1;
+    
+    //outer loop to move through the rows and inner loop to move through the columns
+    for(int row =0; row < bed)
+}
      //method to initialised the bed codes
-    public void initializeBeds(){//start of initialising method
+   /* public void initializeBeds(){//start of initialising method
         int bedNumber = 1;
         for (int row =0; row< 10; row++) {//start outer for loop
             for(int col = 0; col < 5; col++){//start inner for loop
@@ -69,5 +79,5 @@ public class BedManagement {
         }//end for loop
         return null;
     }//end of registered method  
-    
+    */
 }//end of class
