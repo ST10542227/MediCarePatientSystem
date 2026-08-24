@@ -357,7 +357,7 @@ public class MediCarePatientSystem {
     public static void displayReports(BedManagement manage) {
         System.out.println();
         System.out.println("==============================");
-        System.out.println("     MEDICARE CLINIC REPORT");
+        System.out.println("     MEDICARE BED REPORT");
         System.out.println("==============================");
         // Display total patients
         System.out.println("Total Registered Patients: " + manage.getTotalPatients());
