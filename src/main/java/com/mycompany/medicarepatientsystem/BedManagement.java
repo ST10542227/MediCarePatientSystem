@@ -219,10 +219,10 @@ public class BedManagement {
             for (int column = 0;
                  column < wardbedLayout[row].length;
                  column++) {
-                // Get the current room
+                // Get the current BED
                  WardBeds bed =
                         wardbedLayout[row][column];
-                // Check if room is available
+                // Check if BED is available
                 if (!bed.isOccupied()) {
 
                     System.out.println(
@@ -249,12 +249,11 @@ public class BedManagement {
             for (int column = 0;
                  column < wardbedLayout[row].length;
                  column++) {
-                // Get the current room
                 WardBeds beds =
                         wardbedLayout[row][column];
-                // Check if room is occupied
+                // Check if BED is occupied
                 if (beds.isOccupied()) {
-                    // Display room information
+                    // Display BED information
                     beds.displayBed();
                     found = true;
                 }
@@ -281,8 +280,7 @@ public class BedManagement {
         }
         // Check if patient already has a room
         if (getPatientBed(patientId) != null) {
-            System.out.println(
-                    "Patient already has a room allocated.");
+            System.out.println("Patient already has a room allocated.");
             return;
         }
         // Loop through all rows
@@ -299,33 +297,133 @@ public class BedManagement {
                 WardBeds bed =
                         wardbedLayout[row][column];
                 // Check if bed is available
-                if (!room.isOccupied()) {
-
-                    // Allocate room
-                    room.allocateRoom(patientId);
-
-                    System.out.println(
-                            "Room "
-                            + room.getRoomNumber()
-                            + " allocated to patient "
+                if (!bed.isOccupied()) {
+                    // Allocate BED
+                    bed.allocateBed(patientId);
+                    System.out.println("Room "+ bed.getBedNumber()+ " allocated to patient "
                             + patientId);
-
+                    // Stop the method
+                    return;
+                }
+            }
+        }
+         // No available BED was found
+        System.out.println("No beds available.");
+    }//end of method
+     
+  // RELEASE BED BY BED NUMBER    
+      public void releaseBed(String bedNumber) {
+        // Loop through all rows
+        for (int row = 0;
+             row < wardbedLayout.length;
+             row++) {
+            // Loop through all columns
+            for (int column = 0;
+                 column < wardbedLayout[row].length;
+                 column++) {
+                // Get the current bed
+                WardBeds bed =
+                        wardbedLayout[row][column];
+                // Check the room number
+                if (bed.getBedNumber().equals(bedNumber)) {
+                    // Check if bed is occupied
+                    if (bed.isOccupied()) {
+                        // Release the bed
+                        bed.releaseBed();
+                        System.out.println("Bed released successfully.");
+                    } else {
+                        System.out.println("Bed is already available.");
+                    }
                     // Stop the method
                     return;
                 }
             }
         }
 
-                
-
+        // Bed was not found
+        System.out.println(
+                "BED not found.");
+    }//end release method
+      
+    // RELEASE BEDS BY PATIENT ID  
+      public void releaseBedByPatientId(String patientId) {
+        // Get the bed allocated to this patient
+        String bedNumber = getPatientBed(patientId);
+        if (bedNumber != null) {
+            // Release the bed
+            releaseBed(bedNumber);
+        } else {
+            System.out.println( "Patient has no bed allocated.");
+        }
+    }//end of method
+      
+    // GET PATIENT'S BED
+     public String getPatientBed(String patientId) {
+        // Loop through all rows
+        for (int row = 0; row < wardbedLayout.length; row++) {
+            // Loop through all columns
+            for (int column = 0; column < wardbedLayout[row].length; column++) {
+                // Get the current bed
+                WardBeds bed =
+                        wardbedLayout[row][column];
+                // Check if occupied and matches patient ID
+                if (bed.isOccupied() &&
+                    bed.getPatientId().equals(patientId)) {
+                    // Return the bed number
+                    return bed.getBedNumber();
+                }
+            }
+        }
+        // Patient has no bed
+        return null;
+    }// end of method
      
-    
-    
-    
-    
-    
-    
-    
-    
+ // COUNT TOTAL PATIENTS
+   public int getTotalPatients() {
+
+        // Return the number of patients
+        return patients.size();
+    }//end of method
+
+  // COUNT OCCUPIED BEDS
+    public int getOccupiedBeds() {
+        // Start the counter at zero
+        int count = 0;
+        // Loop through rows
+        for (int row = 0; row < wardbedLayout.length; row++) {
+            // Loop through columns
+            for (int column = 0; column < wardbedLayout[row].length; column++) {
+                // Check if bed is occupied
+                if (wardbedLayout[row][column].isOccupied()) {
+                    // Increase the counter
+                    count++;
+                }
+            }
+        }//en of outer for loop
+
+        // Return the number of occupied beds
+        return count;
+    }//end of method
+
+    // COUNT AVAILABLE BEDS
+    public int getAvailableBeds() {
+        // Total beds - occupied beds
+        return 20 - getOccupiedBeds();     
+    }
+
+  // CALCULATE OCCUPANCY PERCENTAGE
+    public double getOccupancyPercentage() {
+        // Get number of occupied beds
+        int occupied = getOccupiedBeds();
+        // Clinic has 20 beds
+        int totalBeds = 20;
+        // Calculate percentage
+        double percentage =
+                (occupied * 100.0) / totalBeds;
+        // Return the percentage
+        return percentage;
+    }
+
+ 
     
 }//end of class
