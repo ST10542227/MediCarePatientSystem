@@ -361,13 +361,10 @@ public class MediCarePatientSystem {
         System.out.println("==============================");
         // Display total patients
         System.out.println("Total Registered Patients: " + manage.getTotalPatients());
-
         // Display occupied beds
         System.out.println("Total Occupied Beds: " + manage.getOccupiedBeds());
         // Display available beds
-        System.out.println(
-                "Total Available Beds: "
-                + manage.getAvailableBeds());
+        System.out.println("Total Available Beds: " + manage.getAvailableBeds());
         // Display occupancy percentage
         System.out.println("Clinic Occupancy: " + String.format("%.1f", manage.getOccupancyPercentage())
                 + "%");
