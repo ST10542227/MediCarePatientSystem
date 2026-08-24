@@ -6,52 +6,40 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
- * @author Student
+ * @author ST10542227
  */
 public class WardBedsTest {
     
    
- // Test consultation room allocation
+ // Test consultation bed allocation
     @Test
-    public void testRoomAllocation() {
-
-        // Create a consultation room
-        WardBeds beds =
-                new WardBeds("B01");
-        // A new room should be available
+    public void testBedAllocation() {
+        // Create a consultation bed
+        WardBeds beds = new WardBeds("B01");
+        // A new bed should be available
         assertFalse(beds.isOccupied());
-
-        // Allocate the room to patient P001
-        room.allocateRoom("P001");
-
-        // Room should now be occupied
-        assertTrue(room.isOccupied());
-
+        // Allocate the bed to patient P001
+        beds.allocateBed("P001");
+        // Bed should now be occupied
+        assertTrue(beds.isOccupied());
         // Patient ID should be stored
-        assertEquals("P001", room.getPatientId());
+        assertEquals("P001", beds.getPatientId());
     }
 
-    // Test consultation room release
+    // Test consultation bed release
     @Test
-    public void testRoomRelease() {
-
-        // Create a consultation room
-        ConsultationRoom room =
-                new ConsultationRoom("R02");
-
-        // Allocate the room
-        room.allocateRoom("P002");
-
-        // Room should be occupied
-        assertTrue(room.isOccupied());
-
-        // Release the room
-        room.releaseRoom();
-
-        // Room should be available again
-        assertFalse(room.isOccupied());
-
+    public void testBedRelease() {
+        // Create a consultation bed
+        WardBeds beds = new WardBeds("B02");
+        // Allocate the bed
+        beds.allocateBed("P002");
+        // Bed should be occupied
+        assertTrue(beds.isOccupied());
+        // Release the bed
+        beds.releaseBed();
+        // Bed should be available again
+        assertFalse(beds.isOccupied());
         // Patient ID should be cleared
-        assertEquals("", room.getPatientId());
+        assertEquals("", beds.getPatientId());
     }
 }
